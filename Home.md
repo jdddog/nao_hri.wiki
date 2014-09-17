@@ -2,6 +2,7 @@
 This page describes how to get started programming your Nao robot with the Human Robot Interaction API (HRI API), it is assumed that you are using [Ubuntu 14.04](http://releases.ubuntu.com/14.04/). The first section describes how to install the hri api and its dependencies. The second section contains tutorials for using the HRI API with your Nao robot.
 
 ***
+
 * auto-gen TOC:
 {:toc}
 
