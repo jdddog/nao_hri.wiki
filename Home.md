@@ -76,15 +76,19 @@ sudo python3 setup.py install
 ```
 
 ### 1.3. Installation of open source git repositories
+Navigate to the src folder in your rosbuild workspace with the following command:
+```
+user@pc:~$ cd ~/rosbuild_ws/src
+user@pc:~$ rosinstall https://rawgit.com/uoa-robotics/rosinstall_files/master/nao_catkin_ws.rosinstall
+
+```
+
+
 Navigate to the src folder in your catkin workspace with the following command:
 
 ```
 cd ~/catkin_ws/src
 ```
-
-Then clone the following repositories:
-
-
 
 
 
