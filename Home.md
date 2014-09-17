@@ -3,10 +3,6 @@ This page describes how to get started programming your Nao robot with the Human
 
 ***
 
-* auto-gen TOC:
-{:toc}
-
-
 ### Contents
 1. Installation and Setup
 
@@ -24,19 +20,17 @@ This page describes how to get started programming your Nao robot with the Human
 
 2. Tutorials
 
-    2.1. Setting up the robot workspace
+    2.1. Starting hri api and rviz
 
-    2.2. Starting hri api and rviz
+    2.2. Introduction to HRI API
 
-    2.3. Introduction to HRI API
+    2.3. Programing Nao to speak, blink and gesture (Python)
 
-    2.4. Programing Nao to speak, blink and gesture (Python)
+    2.4. Querying the World for entities of particular types and attributes (Python)
 
-    2.5. Querying the World for entities of particular types and attributes (Python)
+    2.5. Making Nao gaze and gesture at particular entities (Python)
 
-    2.6. Making Nao gaze and gesture at particular entities (Python)
-
-    2.7. Making Nao speak and gesture to people simultaneously (Python)
+    2.6. Making Nao speak and gesture to people simultaneously (Python)
 
 
 ***
