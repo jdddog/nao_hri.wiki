@@ -75,6 +75,8 @@ cd catkin_pkg
 sudo python3 setup.py install
 ```
 
+sudo apt-get install freeglut3-dev
+
 ### 1.3. Installation of open source git repositories
 Navigate to the src folder in your rosbuild workspace with the following command:
 ```
