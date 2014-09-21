@@ -79,6 +79,7 @@ sudo apt-get install freeglut3-dev
 sudo apt-get install libv4l-dev
 http://wiki.ros.org/catkin/Tutorials/using_rosbuild_with_catkin
 rosws set ~/fuerte_workspace/sandbox
+https://github.com/ph4m/SensorKinect/archive/unstable.zip
 
 ### 1.3. Installation of open source git repositories
 Navigate to the src folder in your rosbuild workspace with the following command:
