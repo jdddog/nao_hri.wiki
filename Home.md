@@ -86,7 +86,7 @@ PARAMETERS
 Now that the background services have been started, lets learn how to make Nao speak.
 
 ### 1.2.1 The Code
-This is an example script that makes Nao speak. You can also find it in the nao_hri package (nao_hri/scripts/hri_say_examples.py).
+This is an example script that makes Nao speak. You can also find it in the nao_hri package under: nao_hri/scripts/hri_say_examples.py
 
 ```python
 1 #!/usr/bin/env python
@@ -121,3 +121,23 @@ This line defines a Nao robot instance.
 7 robot.say_and_wait("I'm a crazy robot")
 ```
 This section of code makes Nao say "Hello" and then "I'm a crazy robot". The function robot.say_and_wait(text) instructs the robot to speak the text contained in the parameter text. This function returns when the robot has finished speaking.
+
+## 1.3. Making Nao gesture (Python)
+Now that we've made Nao speak, lets learn to make him gesture.
+
+### 1.3.1 The Code
+This is an example script that makes Nao gesture. You can also find it in the nao_hri package under: nao_hri/scripts/hri_gesture_examples.py
+
+```python
+ 1 #!/usr/bin/env python
+ 2 # license removed for brevity
+ 3 from nao_hri import Nao, Gesture
+ 4 
+ 5 robot = Nao()
+ 6 robot.gesture_and_wait(Gesture.HandsOnHips)
+ 7 robot.gesture_and_wait(Gesture.MotionLeft)
+ 8 robot.gesture_and_wait(Gesture.MotionRight)
+ 9 robot.gesture_and_wait(Gesture.WaveLarm, duration=10.0)
+10 robot.gesture_and_wait(Gesture.LarmDown)
+11 robot.gesture_and_wait(Gesture.RarmDown)
+```
