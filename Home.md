@@ -42,15 +42,7 @@ PARAMETERS
  * /rosdistro: indigo
  * /rosversion: 1.11.9
 
-NODES
-
-auto-starting new master
-process[master]: started with pid [2742]
-ROS_MASTER_URI=http://pc:11311/
-
-setting /run_id to 3a034616-42a2-11e4-969d-50e5494cc771
-process[rosout-1]: started with pid [2755]
-started core service [/rosout]
+...
 ```
 
 Then, in a new terminal tab, start the hri_api background services:
@@ -73,12 +65,6 @@ PARAMETERS
  * /launch_blender/use_game_engine: False
  * /nao_gaze_action_server/action_server_name: gaze
  * /nao_gaze_action_server/axes: yz
- * /nao_gaze_action_server/controller_name: nao_gaze_controller
- * /nao_gaze_action_server/end_effector_frame: gaze
- * /nao_gaze_action_server/success_distance: 0.15
- * /nao_gaze_action_server/target_name: gaze_target
- * /nao_point_left_server/action_server_name: nao_point_left
- * /nao_point_left_server/axes: yz
 ...
 ```
 
