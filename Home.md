@@ -57,6 +57,42 @@ Then, in a new terminal tab, start the hri_api background services:
 
 ```
 user@pc:~$ roslaunch nao_hri nao_interaction.launch
+... logging to /home/jamie/.ros/log/d29dcda4-42ae-11e4-b129-b8ca3a81a1e4/roslaunch-jamie-trusty-12377.log
+Checking log directory for disk usage. This may take awhile.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+
+SUMMARY
+========
+
+PARAMETERS
+ * /armature_name: Armature
+ * /blender_target_controllers: /home/user/catki...
+ * /launch_blender/blend_file: /home/user/catki...
+ * /launch_blender/python_script: /home/user/catki...
+ * /launch_blender/use_game_engine: False
+ * /nao_gaze_action_server/action_server_name: gaze
+ * /nao_gaze_action_server/axes: yz
+ * /nao_gaze_action_server/controller_name: nao_gaze_controller
+ * /nao_gaze_action_server/end_effector_frame: gaze
+ * /nao_gaze_action_server/success_distance: 0.15
+ * /nao_gaze_action_server/target_name: gaze_target
+ * /nao_point_left_server/action_server_name: nao_point_left
+ * /nao_point_left_server/axes: yz
+ * /nao_point_left_server/controller_name: nao_larm_controller
+ * /nao_point_left_server/end_effector_frame: l_gripper
+ * /nao_point_left_server/success_distance: 0.3
+ * /nao_point_left_server/target_name: l_gripper_target
+ * /nao_point_right_server/action_server_name: nao_point_right
+ * /nao_point_right_server/axes: yz
+ * /nao_point_right_server/controller_name: nao_rarm_controller
+ * /nao_point_right_server/end_effector_frame: r_gripper
+ * /nao_point_right_server/success_distance: 0.3
+ * /nao_point_right_server/target_name: r_gripper_target
+ * /nao_tts_cache: /home/user/catki...
+ * /robot_description: <?xml version="1....
+ * /rosdistro: indigo
+ * /rosversion: 1.11.9
 ```
 
 ## 1.2. Making Nao speak (Python)
