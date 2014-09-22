@@ -83,20 +83,23 @@ PARAMETERS
 ```
 
 ## 1.2. Making Nao speak (Python)
-In this section we learn how to make Nao speak.
+Now that the background services have been started, lets learn how to make Nao speak.
 
 ### 1.2.1 The Code
 This is an example script that makes Nao speak. You can also find it in the nao_hri package (nao_hri/scripts/hri_say_examples.py).
 
 ```python
-1  from nao_hri import Nao
-2  
-3  robot = Nao()
-4  robot.say_and_wait("Hello")
-5  robot.say_and_wait("I'm a crazy robot")
+1 #!/usr/bin/env python
+2 # license removed for brevity
+3 from nao_hri import Nao
+4  
+5  robot = Nao()
+6  robot.say_and_wait("Hello")
+7  robot.say_and_wait("I'm a crazy robot")
 ```
 
 ### 1.2.2 The Code Explained
+Now, let's break the code down.
 
 ```python
 1  from nao_hri import Nao
