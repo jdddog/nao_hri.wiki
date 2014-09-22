@@ -1,3 +1,5 @@
+The first section describes how to install the hri api and its dependencies.
+
 1. Installation and Setup
 
     1.1. Installation of ROS Indigo
