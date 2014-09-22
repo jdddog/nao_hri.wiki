@@ -7,7 +7,7 @@ This page describes how to get started programming your Nao robot with the Human
 
 1. Tutorials
 
-    1.1. Starting hri api and rviz
+    1.1. Starting hri_api
 
     1.2. Programing Nao to speak, gaze and gesture (Python)
 
