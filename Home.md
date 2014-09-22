@@ -26,7 +26,7 @@ A number of background services need to be started before you can run your human
 
 ```bash
 user@pc:~$ roscore
-... logging to /home/user/.ros/log/3a034616-42a2-11e4-969d-50e5494cc771/roslaunch-user-pc-2730.log
+... logging to /home/user/.ros/log/3a034616-42a2-11e4-969d-5
 Checking log directory for disk usage. This may take awhile.
 Press Ctrl-C to interrupt
 Done checking log file disk usage. Usage is <1GB.
@@ -49,7 +49,7 @@ Then, in a new terminal tab, start the hri_api background services:
 
 ```bash
 user@pc:~$ roslaunch nao_hri nao_interaction.launch
-... logging to /home/user/.ros/log/d29dcda4-42ae-11e4-b129-b8ca3a81a1e4/roslaunch-user-pc-12377.log
+... logging to /home/user/.ros/log/d29dcda4-42ae-11e4-b129-b8ca3a81
 Checking log directory for disk usage. This may take awhile.
 Press Ctrl-C to interrupt
 Done checking log file disk usage. Usage is <1GB.
