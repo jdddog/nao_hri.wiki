@@ -55,7 +55,7 @@ started core service [/rosout]
 
 Then, in a new terminal tab, start the hri_api background services:
 
-```
+```bash
 user@pc:~$ roslaunch nao_hri nao_interaction.launch
 ... logging to /home/jamie/.ros/log/d29dcda4-42ae-11e4-b129-b8ca3a81a1e4/roslaunch-jamie-trusty-12377.log
 Checking log directory for disk usage. This may take awhile.
