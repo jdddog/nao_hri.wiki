@@ -19,7 +19,7 @@ This page describes how to get started programming your Nao robot with the Human
 
 ***
 # 1. Tutorials
-These tutorials describe how to get started programming human-robot interaction for the Nao humanoid robot. Make sure that Nao is on, connected to the network and in a stable standing pose.
+These tutorials describe how to get started programming human-robot interaction for the Nao humanoid robot. Make sure that Nao is on, connected to the network and in a stable standing pose. All of the examples described in this tutorial are located in the folder nao_hri/scripts.
 
 ## 1.1. Starting hri api
 A number of background services need to be started before you can run your human-robot interaction programs on Nao. First, open a terminal terminal window and start the ros master service:
@@ -59,3 +59,18 @@ Then, in a new terminal tab, start the hri_api background services:
 user@pc:~$ roslaunch nao_hri nao_interaction.launch
 ```
 
+## 1.2. Making Nao speak (Python)
+In this section we learn how to make Nao speak.
+
+### 1.2.1 The Code
+This is an example script that makes Nao speak. You can also find it in the nao_hri package (nao_hri/scripts/hri_say_examples.py).
+
+```
+from nao_hri import Nao
+
+robot = Nao()
+robot.say_and_wait("Hello")
+robot.say_and_wait("I'm a crazy robot")
+```
+
+### 1.2.2 The Code Explained
