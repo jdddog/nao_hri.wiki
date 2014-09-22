@@ -79,20 +79,7 @@ PARAMETERS
  * /nao_gaze_action_server/target_name: gaze_target
  * /nao_point_left_server/action_server_name: nao_point_left
  * /nao_point_left_server/axes: yz
- * /nao_point_left_server/controller_name: nao_larm_controller
- * /nao_point_left_server/end_effector_frame: l_gripper
- * /nao_point_left_server/success_distance: 0.3
- * /nao_point_left_server/target_name: l_gripper_target
- * /nao_point_right_server/action_server_name: nao_point_right
- * /nao_point_right_server/axes: yz
- * /nao_point_right_server/controller_name: nao_rarm_controller
- * /nao_point_right_server/end_effector_frame: r_gripper
- * /nao_point_right_server/success_distance: 0.3
- * /nao_point_right_server/target_name: r_gripper_target
- * /nao_tts_cache: /home/user/catki...
- * /robot_description: <?xml version="1....
- * /rosdistro: indigo
- * /rosversion: 1.11.9
+...
 ```
 
 ## 1.2. Making Nao speak (Python)
