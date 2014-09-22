@@ -93,14 +93,31 @@ This is an example script that makes Nao speak. You can also find it in the nao_
 2 # license removed for brevity
 3 from nao_hri import Nao
 4  
-5  robot = Nao()
-6  robot.say_and_wait("Hello")
-7  robot.say_and_wait("I'm a crazy robot")
+5 robot = Nao()
+6 robot.say_and_wait("Hello")
+7 robot.say_and_wait("I'm a crazy robot")
 ```
 
 ### 1.2.2 The Code Explained
 Now, let's break the code down.
 
 ```python
-1  from nao_hri import Nao
+1 #!/usr/bin/env python
 ```
+Every hri_api script must have this declaration at the top. The first line makes sure your script is executed as a Python script.
+
+```python
+3 from nao_hri import Nao
+```
+The nao_hri import is so that we can use the Nao robot class to control Nao's interactions. 
+
+```python
+5 robot = Nao()
+```
+This line defines a Nao robot instance.
+
+```python
+6 robot.say_and_wait("Hello")
+7 robot.say_and_wait("I'm a crazy robot")
+```
+This section of code makes Nao say "Hello" and then "I'm a crazy robot". The function robot.say_and_wait(text) instructs the robot to speak the text contained in the parameter text. This function returns when the robot has finished speaking.
