@@ -22,7 +22,7 @@ This page describes how to get started programming your Nao robot with the Human
 These tutorials describe how to get started programming human-robot interaction for the Nao humanoid robot. Make sure that Nao is on, connected to the network and in a stable standing pose.
 
 ## 1.1. Starting hri api
-A number of background services need to be started before you can run your human-robot interaction programs on Nao. Open two tabs in a new terminal window, in the first tab start the ros master service:
+A number of background services need to be started before you can run your human-robot interaction programs on Nao. First, open a terminal terminal window and start the ros master service:
 
 ```
 user@pc:~$ roscore
@@ -53,7 +53,7 @@ process[rosout-1]: started with pid [2755]
 started core service [/rosout]
 ```
 
-Then, in the second tab, start the hri_api background services for the Nao robot with the following roslaunch command:
+Then, in a new terminal tab, start the hri_api background services:
 
 ```
 user@pc:~$ roslaunch nao_hri nao_interaction.launch
