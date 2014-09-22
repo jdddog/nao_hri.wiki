@@ -120,10 +120,47 @@ This is an example script that makes Nao gesture. You can also find it in the na
  3 from nao_hri import Nao, Gesture
  4 
  5 robot = Nao()
- 6 robot.gesture_and_wait(Gesture.HandsOnHips)
- 7 robot.gesture_and_wait(Gesture.MotionLeft)
- 8 robot.gesture_and_wait(Gesture.MotionRight)
- 9 robot.gesture_and_wait(Gesture.WaveLarm, duration=10.0)
-10 robot.gesture_and_wait(Gesture.LarmDown)
-11 robot.gesture_and_wait(Gesture.RarmDown)
+ 6
+ 7 robot.gesture_and_wait(Gesture.HandsOnHips)
+ 8 robot.gesture_and_wait(Gesture.MotionLeft)
+ 9 robot.gesture_and_wait(Gesture.MotionRight)
+10 robot.gesture_and_wait(Gesture.WaveLarm, duration=10.0)
+11 robot.gesture_and_wait(Gesture.LarmDown)
+12 robot.gesture_and_wait(Gesture.RarmDown)
 ```
+
+### 1.3.2 The Code Explained
+Now, let's break the code down.
+
+```python
+1 #!/usr/bin/env python
+```
+As mentioned previously, every hri_api script must have this declaration at the top. The first line makes sure your script is executed as a Python script.
+
+```python
+3 from nao_hri import Nao, Gesture
+```
+This time, as well as importing a Nao class, we have also imported a Gesture class. This is an enum that contains a list of all of the gestures Nao can perform.
+
+```python
+5 robot = Nao()
+```
+This line defines a Nao robot instance.
+
+```python
+ 7 robot.gesture_and_wait(Gesture.HandsOnHips)
+ 8 robot.gesture_and_wait(Gesture.MotionLeft)
+ 9 robot.gesture_and_wait(Gesture.MotionRight)
+```
+This section makes Nao put his hands on his hips, then motion his left hand to the left and then motion his right hand to the right. The robot.gesture_and_wait(gesture) function enables this, it takes a Gesture enum as a parameter which details the type of gesture to perform.
+
+```python
+10 robot.gesture_and_wait(Gesture.WaveLarm, duration=10.0)
+```
+This line makes Nao wave using his left arm for 10 seconds. In the previous examples, no duration was specified so the gesture's were performed for their default duration. The default durations are specified in: nao_hri/src/nao_hri/nao.py
+
+``` python
+11 robot.gesture_and_wait(Gesture.LarmDown)
+12 robot.gesture_and_wait(Gesture.RarmDown)
+```
+This section makes Nao put both of his arms back down by his side again.
