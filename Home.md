@@ -157,7 +157,7 @@ This section makes Nao put his hands on his hips, then motion his left hand to t
 ```python
 10 robot.gesture_and_wait(Gesture.WaveLarm, duration=10.0)
 ```
-This line makes Nao wave using his left arm for 10 seconds. In the previous examples, no duration was specified so the gesture's were performed for their default duration. The default durations are specified in: nao_hri/src/nao_hri/nao.py
+This line makes Nao wave using his left arm for 10 seconds. In the previous examples, no duration was specified, so the gesture's were performed for their default durations. The default durations are specified in: nao_hri/src/nao_hri/nao.py
 
 ``` python
 11 robot.gesture_and_wait(Gesture.LarmDown)
