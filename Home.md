@@ -24,7 +24,7 @@ These tutorials describe how to get started programming human-robot interaction 
 ## 1.1. Starting hri api
 A number of background services need to be started before you can run your human-robot interaction programs on Nao. First, open a terminal terminal window and start the ros master service:
 
-```
+```bash
 user@pc:~$ roscore
 ... logging to /home/jamie/.ros/log/3a034616-42a2-11e4-969d-50e5494cc771/roslaunch-pc-2730.log
 Checking log directory for disk usage. This may take awhile.
