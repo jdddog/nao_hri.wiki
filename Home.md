@@ -66,11 +66,15 @@ In this section we learn how to make Nao speak.
 This is an example script that makes Nao speak. You can also find it in the nao_hri package (nao_hri/scripts/hri_say_examples.py).
 
 ```
-from nao_hri import Nao
-
-robot = Nao()
-robot.say_and_wait("Hello")
-robot.say_and_wait("I'm a crazy robot")
+1  from nao_hri import Nao
+2  
+3  robot = Nao()
+4  robot.say_and_wait("Hello")
+5  robot.say_and_wait("I'm a crazy robot")
 ```
 
 ### 1.2.2 The Code Explained
+
+```
+from nao_hri import Nao
+```
