@@ -65,7 +65,7 @@ In this section we learn how to make Nao speak.
 ### 1.2.1 The Code
 This is an example script that makes Nao speak. You can also find it in the nao_hri package (nao_hri/scripts/hri_say_examples.py).
 
-```
+```python
 1  from nao_hri import Nao
 2  
 3  robot = Nao()
