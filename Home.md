@@ -109,7 +109,7 @@ Every hri_api script must have this declaration at the top. The first line makes
 ```python
 3 from nao_hri import Nao
 ```
-The nao_hri import is so that we can use the Nao robot class to control Nao's interactions. 
+The nao_hri import is so that we can use the Nao robot class to program Nao. 
 
 ```python
 5 robot = Nao()
