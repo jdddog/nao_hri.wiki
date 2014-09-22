@@ -1,5 +1,5 @@
 The first section describes how to install the hri api and its dependencies.
-
+it is assumed that you are using [Ubuntu 14.04](http://releases.ubuntu.com/14.04/). 
 1. Installation and Setup
 
     1.1. Installation of ROS Indigo
