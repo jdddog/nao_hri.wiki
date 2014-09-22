@@ -75,6 +75,6 @@ This is an example script that makes Nao speak. You can also find it in the nao_
 
 ### 1.2.2 The Code Explained
 
-```
-from nao_hri import Nao
+```python
+1  from nao_hri import Nao
 ```
