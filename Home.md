@@ -1,5 +1,5 @@
 # Programming Nao with the Human Robot Interaction API
-This page describes how to get started programming your Nao robot with the Human Robot Interaction API (HRI API).
+This page describes how to get started programming your Nao robot with the Human Robot Interaction API (hri_api).
 
 ***
 
