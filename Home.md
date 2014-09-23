@@ -222,7 +222,7 @@ As can be seen on line 15, you can also control the speed that the robot gazes a
 ## 1.5. Making Nao speak and gaze at a group of people simultaneously (Python)
 In this section we learn how to make Nao speak and gaze at people simultaneously. It is particulary useful if you have long sentences for the robot to speak.
 
-### 1.4.1 The Code
+### 1.5.1 The Code
 This is an example script that makes Nao speak and gaze at a group of people simultaneously. You can also find it in the nao_hri package under: nao_hri/scripts/hri_say_to_examples.py
 
 ```python
@@ -233,18 +233,42 @@ This is an example script that makes Nao speak and gaze at a group of people sim
  5 from nao_hri import Nao
  6
  7 robot = Nao()
- 8 person = Person(1)
- 9 people = [person, Person(2), Person(3)]
+ 8 person1 = Person(1)
+ 9 people = [person1, Person(2), Person(3)]
 10 
-11 robot.say_to_and_wait('Hello who are you?', person)
+11 robot.say_to_and_wait('Hello who are you?', person1)
 12 robot.say_to_and_wait('We choose to go to the moon in this decade, ' 
 13                       'not because its easy, but because its hard, '
 14                       'because that goal will serve to organize and '
 15                       'measure the best of our energies and skills, '
 16                       'because that challenge is one that we are '
-17                       'willing to accept, one we are unwilling to 
+17                       'willing to accept, one we are unwilling to '
 18                       'postpone, and one which we intend to win.', people)
 ```
 
-### 1.4.2 The Code Explained
+### 1.5.2 The Code Explained
 Now, let's break the code down.
+
+```python
+ 7 robot = Nao()
+ 8 person1 = Person(1)
+ 9 people = [person1, Person(2), Person(3)]
+```
+As usual we create an instance of the Nao robot class. We then create a Person object and assign it to the variable person, as well as creating a list of people, assining it to the variable people.
+
+```python
+11 robot.say_to_and_wait('Hello who are you?', person1)
+```
+This line makes the robot say 'Hello who are you?' to person1. It does this via the function robot.say_to_and_wait(text, audience). In this case, the robot first gazes at person1 and then when its gaze action has succeeded, it says 'Hello who are you?' to that person.
+
+```python
+12 robot.say_to_and_wait('We choose to go to the moon in this decade, ' 
+13                       'not because its easy, but because its hard, '
+14                       'because that goal will serve to organize and '
+15                       'measure the best of our energies and skills, '
+16                       'because that challenge is one that we are '
+17                       'willing to accept, one we are unwilling to '
+18                       'postpone, and one which we intend to win.', people)
+```
+Lines 12 - 18 illustrate a slightly more complex example, which makes the robot say a much longer sentence to a _group_ of people. The audience parameter of robot.say_to_and_wait(text, audience) can be a single Person object, a list of Person objects or a Query that contains Person objects (explained later on). In this case, Nao will initially make eye contact with the person in the _people_ list that is closest to it. Once this has succeeded, it will start speaking the text from the text parameter. Whenever Nao reaches a new sentence (denoted by punctuation such as ,.?!), it chooses a random person from the list and gazes at them.
+
