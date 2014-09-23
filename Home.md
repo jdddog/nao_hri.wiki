@@ -166,7 +166,7 @@ This line makes Nao wave using his left arm for 10 seconds. In the previous exam
 This section makes Nao put both of his arms back down by his side again.
 
 ## 1.4. Making Nao gaze at people (Python)
-
+We now learn how to make Nao gaze at things, in particular parts of a peoples bodies.
 
 ### 1.4.1 The Code
 This is an example script that makes Nao gaze at different parts of a peoples bodies. You can also find it in the nao_hri package under: nao_hri/scripts/hri_gaze_examples.py
@@ -218,3 +218,31 @@ This snippet creates three instances of the Person class. In section 1.1 when yo
 We now make Nao gaze at the three people with the robot.gaze_and_wait(target) function. This function returns when the robot has succeeded gazing at the specified target. In this example, Nao first gazes at person1's head, then at person2's torso and lastly at person3's left hand.
 
 As can be seen on line 15, you can also control the speed that the robot gazes at via the speed parameter. This is a normalized value between the range: 0.0 < speed <= 1.0.
+
+## 1.5. Making Nao speak and gaze at a group of people simultaneously (Python)
+In this section we learn how to make Nao speak and gaze at people simultaneously. It is particulary useful if you have long sentences for the robot to speak.
+
+### 1.4.1 The Code
+This is an example script that makes Nao speak and gaze at a group of people simultaneously. You can also find it in the nao_hri package under: nao_hri/scripts/hri_say_to_examples.py
+
+```python
+ 1 #!/usr/bin/env python
+ 2 # license removed for brevity
+ 3
+ 4 from hri_api.entities import Person
+ 5 from nao_hri import Nao
+ 6
+ 7 robot = Nao()
+ 8 person = Person(1)
+ 9 people = [person, Person(2), Person(3)]
+10 
+11 robot.say_to_and_wait('Hello who are you?', person)
+12 robot.say_to_and_wait('We choose to go to the moon. '
+13                       'We choose to go to the moon in this decade, not because its easy, but because its hard, '
+                      'because that goal will serve to organize and measure the best of our energies and skills, '
+                      'because that challenge is one that we are willing to accept, one we are unwilling to postpone, '
+                      'and one which we intend to win, and the others, too.', people)
+```
+
+### 1.4.2 The Code Explained
+Now, let's break the code down.
