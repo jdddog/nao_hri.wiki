@@ -52,7 +52,7 @@ PARAMETERS
 Then, in a new terminal tab, start the hri_api background services:
 
 ```bash
-user@pc:~$ roslaunch nao_hri nao_interaction.launch
+user@pc:~$ roslaunch nao_hri nao_interaction_sim.launch
 ... logging to /home/user/.ros/log/d29dcda4-42ae-11e4-b129-b8ca3a81
 Checking log directory for disk usage. This may take awhile.
 Press Ctrl-C to interrupt
