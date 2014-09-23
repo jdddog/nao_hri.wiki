@@ -174,14 +174,13 @@ This section makes Nao put both of his arms back down by his side again.
  4 from hri_api.entities import World, Person
  5 from nao_hri import Nao
  6
- 7 world = World()
- 8 robot = Nao()
- 9 
-10 person1 = Person(1)
-11 person2 = Person(2)
-12 person3 = Person(3)
-13
-14 robot.gaze_and_wait(person1.head)
-15 robot.gaze_and_wait(person2.torso)
-16 robot.gaze_and_wait(person3.left_hand)
+ 7 robot = Nao()
+ 8 
+ 9 person1 = Person(1)
+10 person2 = Person(2)
+11 person3 = Person(3)
+12
+13 robot.gaze_and_wait(person1.head)
+14 robot.gaze_and_wait(person2.torso)
+15 robot.gaze_and_wait(person3.left_hand)
 ```
