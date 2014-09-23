@@ -7,7 +7,7 @@ This page describes how to get started programming your Nao robot with the Human
 
 [1. Tutorials](https://github.com/uoa-robotics/nao_hri/wiki#1-tutorials)
 
-    [1.1. Starting hri_api](https://github.com/uoa-robotics/nao_hri/wiki#1-tutorials)
+    [1.1. Starting hri_api](https://github.com/uoa-robotics/nao_hri/wiki#11-starting-hri-api)
 
     1.2. Making Nao to speak (Python)
     
