@@ -186,7 +186,7 @@ This is an example script that makes Nao gaze at different parts of a peoples bo
 12
 13 robot.gaze_and_wait(person1.head)
 14 robot.gaze_and_wait(person2.torso)
-15 robot.gaze_and_wait(person3.left_hand)
+15 robot.gaze_and_wait(person3.left_hand, speed=0.8)
 ```
 
 ### 1.4.2 The Code Explained
@@ -209,3 +209,12 @@ As usual we create a Nao robot instance.
 11 person3 = Person(3)
 ```
 This snippet of code creates three instances of the Person class. In section 1.1 when you ran the command ```roslaunch nao_hri nao_interaction.launch```, it started ROS nodes that broadcast simulated coordinates for these three people.
+
+```python
+13 robot.gaze_and_wait(person1.head)
+14 robot.gaze_and_wait(person2.torso)
+15 robot.gaze_and_wait(person3.left_hand, speed=0.8)
+```
+We now make Nao gaze at the three people with the robot.gaze_and_wait(target) function. This function returns when the robot has succeeded gazing at the specified target. In this example, Nao first gazes at person1's head, then at person2's torso and lastly at person3's left hand.
+
+As can be seen on line 15, you can also control the speed that the robot gazes at via the speed parameter. This is a normalized value between the range: 0.0 < speed <= 1.0.
