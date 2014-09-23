@@ -242,8 +242,8 @@ This is an example script that makes Nao speak and gaze at a group of people sim
 14                       'because that goal will serve to organize and '
 15                       'measure the best of our energies and skills, '
 16                       'because that challenge is one that we are '
-17                       'willing to accept, one we are unwilling to postpone, '
-18                       'and one which we intend to win.', people)
+17                       'willing to accept, one we are unwilling to 
+18                       'postpone, and one which we intend to win.', people)
 ```
 
 ### 1.4.2 The Code Explained
