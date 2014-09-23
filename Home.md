@@ -164,3 +164,24 @@ This line makes Nao wave using his left arm for 10 seconds. In the previous exam
 12 robot.gesture_and_wait(Gesture.RarmDown)
 ```
 This section makes Nao put both of his arms back down by his side again.
+
+## 1.4. Making Nao gaze at people (Python)
+
+```python
+ 1 #!/usr/bin/env python
+ 2 # license removed for brevity
+ 3
+ 4 from hri_api.entities import World, Person
+ 5 from nao_hri import Nao
+ 6
+ 7 world = World()
+ 8 robot = Nao()
+ 9 
+10 person1 = Person(1)
+11 person2 = Person(2)
+12 person3 = Person(3)
+13
+14 robot.gaze_and_wait(person1.head)
+15 robot.gaze_and_wait(person2.torso)
+16 robot.gaze_and_wait(person3.left_hand)
+```
