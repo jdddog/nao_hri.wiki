@@ -237,11 +237,13 @@ This is an example script that makes Nao speak and gaze at a group of people sim
  9 people = [person, Person(2), Person(3)]
 10 
 11 robot.say_to_and_wait('Hello who are you?', person)
-12 robot.say_to_and_wait('We choose to go to the moon. '
-13                       'We choose to go to the moon in this decade, not because its easy, but because its hard, '
-                      'because that goal will serve to organize and measure the best of our energies and skills, '
-                      'because that challenge is one that we are willing to accept, one we are unwilling to postpone, '
-                      'and one which we intend to win, and the others, too.', people)
+12 robot.say_to_and_wait('We choose to go to the moon in this decade, ' 
+13                       'not because its easy, but because its hard, '
+14                       'because that goal will serve to organize and '
+15                       'measure the best of our energies and skills, '
+16                       'because that challenge is one that we are '
+17                       'willing to accept, one we are unwilling to postpone, '
+18                       'and one which we intend to win.', people)
 ```
 
 ### 1.4.2 The Code Explained
