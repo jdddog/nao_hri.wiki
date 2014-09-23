@@ -9,13 +9,17 @@ This page describes how to get started programming your Nao robot with the Human
 
     1.1. Starting hri_api
 
-    1.2. Programing Nao to speak, gaze and gesture (Python)
+    1.2. Making Nao to speak (Python)
+    
+    1.3. Making Nao gesture (Python)
 
-    1.3. Making Nao speak, gaze and gesture at people simultaneously (Python)
+    1.4. Making Nao gaze at people (Python)
+
+    1.5. Making Nao speak and gaze at a group of people simultaneously (Python)
    
-    1.4. Querying the World for objects Nao can sense (Python)
+    1.6. Querying the World for objects Nao can sense (Python)
 
-    1.5. Listening to what people say (Python)
+    1.7. Listening to what people say (Python)
 
 ***
 # 1. Tutorials
