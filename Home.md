@@ -171,7 +171,7 @@ This section makes Nao put both of his arms back down by his side again.
  1 #!/usr/bin/env python
  2 # license removed for brevity
  3
- 4 from hri_api.entities import World, Person
+ 4 from hri_api.entities import Person
  5 from nao_hri import Nao
  6
  7 robot = Nao()
