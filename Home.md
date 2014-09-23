@@ -208,7 +208,7 @@ As usual we create a Nao robot instance.
 10 person2 = Person(2)
 11 person3 = Person(3)
 ```
-This snippet of code creates three instances of the Person class. In section 1.1 when you ran the command ```roslaunch nao_hri nao_interaction.launch```, it started ROS nodes that broadcast simulated coordinates for these three people.
+This snippet creates three instances of the Person class. In section 1.1 when you ran the command ```roslaunch nao_hri nao_interaction.launch```, it started ROS nodes that broadcast simulated coordinates for these three people.
 
 ```python
 13 robot.gaze_and_wait(person1.head)
