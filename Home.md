@@ -167,6 +167,10 @@ This section makes Nao put both of his arms back down by his side again.
 
 ## 1.4. Making Nao gaze at people (Python)
 
+
+### 1.4.1 The Code
+This is an example script that makes Nao gaze at different parts of a peoples bodies. You can also find it in the nao_hri package under: nao_hri/scripts/hri_gaze_examples.py
+
 ```python
  1 #!/usr/bin/env python
  2 # license removed for brevity
@@ -184,3 +188,24 @@ This section makes Nao put both of his arms back down by his side again.
 14 robot.gaze_and_wait(person2.torso)
 15 robot.gaze_and_wait(person3.left_hand)
 ```
+
+### 1.4.2 The Code Explained
+Now, let's break the code down.
+
+```python
+ 4 from hri_api.entities import Person
+ 5 from nao_hri import Nao
+```
+To make Nao interact with people, we need to import a Person class from the hri_api.entities module.
+
+```python
+ 7 robot = Nao()
+```
+As usual we create a Nao robot instance.
+
+```python
+ 9 person1 = Person(1)
+10 person2 = Person(2)
+11 person3 = Person(3)
+```
+This snippet of code creates three instances of the Person class. In section 1.1 when you ran the command ```roslaunch nao_hri nao_interaction.launch```, it started ROS nodes that broadcast simulated coordinates for these three people.
