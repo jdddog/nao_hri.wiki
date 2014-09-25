@@ -79,7 +79,7 @@ source ~/.bashrc
 ## 7. Build your workspace
 Use the following commands to build the projects in your workspace:
 
-```
+```bash
 cd ~/catkin_ws
 catkin_make
 ```
