@@ -16,6 +16,10 @@ it is assumed that you are using [Ubuntu 14.04](http://releases.ubuntu.com/14.04
 
 5. Installation of NAOqi
 
+6. Configure ~/.bashrc
+
+7. Build your workspace
+
 ## 1. Installation of ROS Indigo
 Follow [these](http://wiki.ros.org/indigo/Installation/Ubuntu) instructions to install ROS Indigo on Ubuntu 14.04.
 
@@ -70,6 +74,7 @@ Extract the file ```pynaoqi-python-2.7-naoqi-1.14.5-linux64.tar.gz``` into your 
 echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
 echo "export PYTHONPATH=$PYTHONPATH:~/naoqi_python/" >> ~/.bashrc
 source ~/.bashrc
+```
 
 ## 7. Build your workspace
 Use the following commands to build the projects in your workspace:
