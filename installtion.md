@@ -64,6 +64,17 @@ user@pc:~$  rosinstall ~/catkin_ws/src https://rawgit.com/uoa-robotics/rosinstal
 ## 5. Installation of NAOqi
 Extract the file ```pynaoqi-python-2.7-naoqi-1.14.5-linux64.tar.gz``` into your home directory and rename it naoqi_python
 
+## 6. Configure ~/.bashrc
+
 ```bash
+echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
 echo "export PYTHONPATH=$PYTHONPATH:~/naoqi_python/" >> ~/.bashrc
+source ~/.bashrc
+
+## 7. Build your workspace
+Use the following commands to build the projects in your workspace:
+
+```
+cd ~/catkin_ws
+catkin_make
 ```
