@@ -412,4 +412,23 @@ This particular Query selects all of the Person objects from the world. Queries 
 ```python
 11 closest_person = people.sort_decreasing(lambda p: p.distance_to(robot)).take(1)
 ```
-The next Query builds on the Query from the previous line by sorting all of the people objects by the distance of each person to the robot. This is accomplished with the ```.sort_decreasing(key)``` function, which sorts the objects in decreasing order. The order of the items is determined by the key parameter, an anonymous inline function ([lambda](https://docs.python.org/2/glossary.html#term-lambda)). The lambda function we use to order the people objects is ```lambda p: p.distance_to(robot)```, it takes a person object as input (```p```) and returns the distance of that person to the robot (```lambda p: p.distance_to(robot)```). The values returned by these function calls are used as the keys for ordering the list of people. The last part of the Query is the .take(n) function, which takes the first n items from the resulting query.
+The next query builds on the query from the previous line by sorting all of the people objects by the distance of each person to the robot. This is accomplished with the ```.sort_decreasing(key)``` function, which sorts the objects in decreasing order. The order of the items is determined by the key parameter, an anonymous inline function ([lambda](https://docs.python.org/2/glossary.html#term-lambda)). The lambda function we use to order the people objects is ```lambda p: p.distance_to(robot)```, it takes a person object as input (```p```) and returns the distance of that person to the robot (```lambda p: p.distance_to(robot)```). The values returned by these function calls are used as the keys for ordering the list of people. The last part of the query is the .take(n) function, which takes the first n items from the resulting query, in this case 1 item (```.take(1)```).
+
+```python
+13 rate = rospy.Rate(2)
+14 while not rospy.is_shutdown():
+15     result = closest_person.execute()
+16
+17     if len(result) > 0:
+18         break
+19     rate.sleep()
+```
+
+This section of code loops at a rate of 2 times a second, executes the closest_person query (line 15) and breaks if the closet_person query returns 1 or more items (lines 17-18). In other words, we continue when 1 or more people are detected by Nao.
+
+```python
+21 ah1 = robot.say_to('Hello I can see you!', closest_person)
+22 ah2 = robot.gesture(Gesture.WaveLarm)
+23 robot.wait(ah1, ah2)
+```
+Finally, we make Nao gaze and say 'Hello I can see you!' to the closet_person via the ```.say_to(text, audience)``` function and also make Nao wave its left arm simultaneously with the ```robot.gesture(gesture)``` function. We wait for both actions to finish with the robot.wait(*action_handles) function.
