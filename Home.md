@@ -9,7 +9,7 @@ This page describes how to get started programming your Nao robot with the Human
 
 [1.1. Starting hri_api](https://github.com/uoa-robotics/nao_hri/wiki#11-starting-hri-api)
 
-[1.2. Making Nao to speak (Python)](https://github.com/uoa-robotics/nao_hri/wiki#12-making-nao-speak-python)
+[1.2. Making Nao speak (Python)](https://github.com/uoa-robotics/nao_hri/wiki#12-making-nao-speak-python)
     
 [1.3. Making Nao gesture (Python)](https://github.com/uoa-robotics/nao_hri/wiki#13-making-nao-gesture-python)
 
@@ -432,3 +432,32 @@ This section of code loops at a rate of 2 times a second, executes the closest_p
 23 robot.wait(ah1, ah2)
 ```
 Finally, we make Nao gaze and say 'Hello I can see you!' to the closet_person via the ```.say_to(text, audience)``` function and also make Nao wave its left arm simultaneously with the ```robot.gesture(gesture)``` function. We wait for both actions to finish with the robot.wait(*action_handles) function.
+
+## 1.7 Listening to what people say (Python)
+In this last example we look at how to listen to the things people say when they talk to Nao.
+
+### 1.7.1 The Code
+This is an example script that makes Nao say back to you what he just heard. You can also find it in the nao_hri package under: nao_hri/scripts/hri_listen_examples.py
+
+```python
+ 1 #!/usr/bin/env python
+ 2 # license removed for brevity
+ 3 from nao_hri import Nao
+ 4 import rospy
+ 5 from threading import RLock
+ 6
+ 7 lock = RLock()
+ 8 robot = Nao()
+ 9 
+10 def i_heard_that(speech):
+11     with lock:
+12         if speech is not None:
+13               robot.say_and_wait(speech)
+14           else:
+15               robot.say_and_wait("I didn't hear you speak up!")
+16
+17 robot.register_listen_callback(i_heard_that)
+18 rospy.spin()
+```
+
+### 1.7.2 The Code Explained
