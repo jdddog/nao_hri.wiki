@@ -357,31 +357,42 @@ user@pc:~$ roslaunch nao_hri nao_sensors.launch
 ```
 
 ### 1.6.1 The Code
+This is an example script that blocks until at least one person is detected. Then we find the person closest to Nao and make Nao greet that person and wave at them. You can also find it in the nao_hri package under: nao_hri/scripts/hri_perception_examples.py
 
 ```python
  1 #!/usr/bin/env python
  2 # license removed for brevity
- 3
- 4 import rospy
- 5 from hri_api.entities import Person, World
- 6 from hri_api.query import Query
- 7 from nao_hri import Nao, Gesture
- 8
- 9
-10 world = World()
-11 robot = Nao()
-12 people = Query(world).select_type(Person)
-13 closest_person = people.sort_decreasing(lambda p: p.distance_to(robot)).take(1)
-14 
-15 rate = rospy.Rate(2)
-16 while not rospy.is_shutdown():
-17     result = closest_person.execute()
-18
-19     if len(result) > 0:
-20         break
-21     rate.sleep()
-22
-23 ah1 = robot.say_to('Hello I can see you!', closest_person)
-24 ah2 = robot.gesture(Gesture.WaveLarm)
-25 robot.wait(ah1, ah2)
+ 3 import rospy
+ 4 from hri_api.entities import Person, World
+ 5 from hri_api.query import Query
+ 6 from nao_hri import Nao, Gesture
+ 7
+ 8 world = World()
+ 9 robot = Nao()
+10 people = Query(world).select_type(Person)
+11 closest_person = people.sort_decreasing(lambda p: p.distance_to(robot)).take(1)
+12 
+13 rate = rospy.Rate(2)
+14 while not rospy.is_shutdown():
+15     result = closest_person.execute()
+16
+17     if len(result) > 0:
+18         break
+19     rate.sleep()
+20
+21 ah1 = robot.say_to('Hello I can see you!', closest_person)
+22 ah2 = robot.gesture(Gesture.WaveLarm)
+23 robot.wait(ah1, ah2)
 ```
+
+### 1.6.2 The Code Explained
+Now, let's break the code down.
+
+```python
+ 3 import rospy
+ 4 from hri_api.entities import Person, World
+ 5 from hri_api.query import Query
+ 6 from nao_hri import Nao, Gesture
+```
+
+In this example we import several modules and classes we haven't seen yet, including: rospy, which contains useful ROS classes and functions; the World class, which contains a list of objects that have been detected in the robots environment and the Query class, which is used to filter objects found in the world.
