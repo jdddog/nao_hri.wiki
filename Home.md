@@ -90,7 +90,7 @@ This is an example script that makes Nao speak. You can also find it in the nao_
  9
 10 robot.say_and_wait("I'm a crazy robot")
 11 
-12 ah2 = robot.say(“A really annoying robot”)
+12 ah2 = robot.say('A really annoying robot')
 13 time.sleep(1)
 14 robot.cancel(ah2)
 ```
