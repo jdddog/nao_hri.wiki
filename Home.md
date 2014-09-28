@@ -461,3 +461,36 @@ This is an example script that makes Nao say back to you what he just heard. You
 ```
 
 ### 1.7.2 The Code Explained
+
+```python
+ 3 from nao_hri import Nao
+ 4 import rospy
+ 5 from threading import RLock
+```
+In this section we import the Nao robot class as usual, because it has the functions needed to subscribe to peoples speech. We also import rospy for helper classes and import an [RLock](https://docs.python.org/2/library/threading.html#rlock-objects) for thread safety.
+
+```python
+ 7 lock = RLock()
+ 8 robot = Nao()
+```
+We define our lock (explained later) and our Nao robot instances.
+
+```python
+10 def i_heard_that(speech):
+11     with lock:
+12         if speech is not None:
+13               robot.say_and_wait(speech)
+14           else:
+15               robot.say_and_wait("I didn't hear you, speak up!")
+```
+This function makes Nao respond to speech. It takes a string as input (speech) and only executes the rest of the function when the lock object is free (line 11). This is to prevent the function being executed more than once simultaneously. When Nao detects speech, but doesn't recognise what was said, the result is None. Hence, we check to see if the speech string is None. If it isn't, we make Nao say the text in the speech variable. If it is None, we make Nao say "I didn't hear you, speak up!".
+
+```python
+17 robot.register_listen_callback(i_heard_that)
+```
+This line is very important, it registers the function we just created (```i_heard_that```) with the robot class as a listen callback. This means that whenever Nao hears speech, the function ```i_heard_that``` is called - the parameter ```speech``` contains the text representation of what Nao heard.
+
+```
+18 rospy.spin()
+```
+This last line stops our program from exiting, until ctrl-c is pressed.
