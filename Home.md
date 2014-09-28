@@ -79,13 +79,20 @@ Now that the background services have been started, lets learn how to make Nao s
 This is an example script that makes Nao speak. You can also find it in the nao_hri package under: nao_hri/scripts/hri_say_examples.py
 
 ```python
-1 #!/usr/bin/env python
-2 # license removed for brevity
-3 from nao_hri import Nao
-4  
-5 robot = Nao()
-6 robot.say_and_wait("Hello")
-7 robot.say_and_wait("I'm a crazy robot")
+ 1 #!/usr/bin/env python
+ 2 # license removed for brevity
+ 3 from nao_hri import Nao; import time
+ 4  
+ 5 robot = Nao()
+ 7
+ 7 ah1 = robot.say("Hello")
+ 8 robot.wait(ah1) 
+ 9
+10 robot.say_and_wait("I'm a crazy robot")
+11 
+12 ah2 = robot.say(“A really annoying robot”)
+13 time.sleep(1)
+14 robot.cancel(ah2)
 ```
 
 ### 1.2.2 The Code Explained
@@ -107,10 +114,24 @@ The nao_hri import is so that we can use the Nao robot class to program Nao.
 This line defines a Nao robot instance.
 
 ```python
-6 robot.say_and_wait("Hello")
-7 robot.say_and_wait("I'm a crazy robot")
+ 7 ah1 = robot.say("Hello")
+ 8 robot.wait(ah1) 
 ```
-This section of code makes Nao say "Hello" and then "I'm a crazy robot". The function robot.say_and_wait(text) instructs the robot to speak the text contained in the parameter text. This function returns when the robot has finished speaking.
+This section of code makes Nao say "Hello” and then wait until it has finished speaking. The robot.say(text) function is what makes Nao speak. It is asynchronous and returns an action handle to uniquely identify the speaking action being performed. In line 7, we use the robot.wait(*action_handle) function to wait until Nao has finished speaking. The functions sans “and_wait” are useful to run multiple actions on the robot in parallel.
+
+```python
+10 robot.say_and_wait("I'm a crazy robot")
+```
+
+This line makes Nao say “I’m a crazy robot”. The difference between the previous method of making Nao speak is that it blocks until the sentence has finished.
+
+```python
+12 ah2 = robot.say(“A really annoying robot”)
+13 time.sleep(1)
+14 robot.cancel(ah2)
+```
+This section of code demonstrates how to cancel actions that the robot is performing.  You simply pass the action handle returned by an asynchronous function to the robot.cancel(*action_handles) function, which imediatetly stops the robot performing the action tied to the action handle.
+
 
 ## 1.3. Making Nao gesture (Python)
 Now that we've made Nao speak, lets learn to make him gesture.
@@ -121,16 +142,22 @@ This is an example script that makes Nao gesture. You can also find it in the na
 ```python
  1 #!/usr/bin/env python
  2 # license removed for brevity
- 3 from nao_hri import Nao, Gesture
+ 3 from nao_hri import Nao, Gesture; import time
  4 
  5 robot = Nao()
  6
  7 robot.gesture_and_wait(Gesture.HandsOnHips)
- 8 robot.gesture_and_wait(Gesture.MotionLeft)
- 9 robot.gesture_and_wait(Gesture.MotionRight)
-10 robot.gesture_and_wait(Gesture.WaveLarm, duration=10.0)
-11 robot.gesture_and_wait(Gesture.LarmDown)
-12 robot.gesture_and_wait(Gesture.RarmDown)
+ 8
+ 9 g1 = robot.gesture(Gesture.MotionLeft)
+10 g2 = robot.gesture(Gesture.MotionRight)
+11 robot.wait(g1, g2)
+12
+13 robot.gesture_and_wait(Gesture.WaveLarm, duration=10.0)
+14 
+15 g3 = robot.gesture(Gesture.LarmDown)
+16 g4 = robot.gesture(Gesture.RarmDown)
+17 time.sleep(1)
+18 robot.cancel(g3, g4)
 ```
 
 ### 1.3.2 The Code Explained
@@ -153,21 +180,29 @@ This line defines a Nao robot instance.
 
 ```python
  7 robot.gesture_and_wait(Gesture.HandsOnHips)
- 8 robot.gesture_and_wait(Gesture.MotionLeft)
- 9 robot.gesture_and_wait(Gesture.MotionRight)
 ```
-This section makes Nao put his hands on his hips, then motion his left hand to the left and then motion his right hand to the right. The robot.gesture_and_wait(gesture) function enables this, it takes a Gesture enum as a parameter which details the type of gesture to perform.
+This line makes Nao put his hands on his hips and wait until it has finished. This is enabled with the robot.gesture_and_wait(gesture) function, which takes a Gesture enum that specifies the type of gesture to perform.
 
 ```python
-10 robot.gesture_and_wait(Gesture.WaveLarm, duration=10.0)
+ 9 g1 = robot.gesture(Gesture.MotionLeft)
+10 g2 = robot.gesture(Gesture.MotionRight)
+11 robot.wait(g1, g2)
 ```
-This line makes Nao wave using his left arm for 10 seconds. In the previous examples, no duration was specified, so the gesture's were performed for their default durations. The default durations are specified in: nao_hri/src/nao_hri/nao.py
+
+This section makes Nao put both of his arms up either side at the same time; using a combination of the asynchronous robot.gesture(gesture) and robot.wait(*action_handles) functions.
+
+```python
+13 robot.gesture_and_wait(Gesture.WaveLarm, duration=10.0)
+```
+This line makes Nao wave using his left arm for 10 seconds (specified with the duration parameter). In the previous examples, no duration was specified, so the gesture's were performed with their default durations. The default durations are specified in: nao_hri/src/nao_hri/nao.py
 
 ``` python
-11 robot.gesture_and_wait(Gesture.LarmDown)
-12 robot.gesture_and_wait(Gesture.RarmDown)
+15 g3 = robot.gesture(Gesture.LarmDown)
+16 g4 = robot.gesture(Gesture.RarmDown)
+17 time.sleep(1)
+18 robot.cancel(g3, g4)
 ```
-This section makes Nao put both of his arms back down by his side again.
+Lastly, this section shows how to cancel gestures. In this example Nao begins to put his arms down by his side, then after waiting for a second we cancel the two running gestures with the robot.cancel(*action_handles) function.
 
 ## 1.4. Making Nao gaze at people (Python)
 We now learn how to make Nao gaze at things, in particular parts of a peoples bodies.
@@ -188,9 +223,15 @@ This is an example script that makes Nao gaze at different parts of a peoples bo
 10 person2 = Person(2)
 11 person3 = Person(3)
 12
-13 robot.gaze_and_wait(person1.head)
-14 robot.gaze_and_wait(person2.torso)
-15 robot.gaze_and_wait(person3.left_hand, speed=0.8)
+13 g1 = robot.gaze(person1.head)
+14 robot.wait(g1)
+15
+16 robot.gaze_and_wait(person2.torso)
+17 robot.gaze_and_wait(person3.head, speed=0.8)
+18 
+19 g2 = robot.gaze(person1.head)
+20 time.sleep(1)
+21 robot.cancel(g2)
 ```
 
 ### 1.4.2 The Code Explained
@@ -212,14 +253,16 @@ As usual we create a Nao robot instance.
 10 person2 = Person(2)
 11 person3 = Person(3)
 ```
-This snippet creates three instances of the Person class. In section 1.1 when you ran the command ```roslaunch nao_hri nao_interaction.launch```, it started ROS nodes that broadcast simulated coordinates for these three people.
+This snippet creates three instances of the Person class. In section 1.1 when you ran the command ```roslaunch nao_hri nao_interaction_sim.launch```, it started ROS nodes that broadcast simulated coordinates for these three people.
 
 ```python
-13 robot.gaze_and_wait(person1.head)
-14 robot.gaze_and_wait(person2.torso)
-15 robot.gaze_and_wait(person3.left_hand, speed=0.8)
+13 g1 = robot.gaze(person1.head)
+14 robot.wait(g1)
 ```
-We now make Nao gaze at the three people with the robot.gaze_and_wait(target) function. This function returns when the robot has succeeded gazing at the specified target. In this example, Nao first gazes at person1's head, then at person2's torso and lastly at person3's left hand.
+We now make Nao gaze at the first persons head with the robot.gaze_and_wait(target) function. 
+
+
+This function returns when the robot has succeeded gazing at the specified target. In this example, Nao first gazes at person1's head, then at person2's torso and lastly at person3's left hand.
 
 As can be seen on line 15, you can also control the speed that the robot gazes at via the speed parameter. This is a normalized value between the range: 0.0 < speed <= 1.0.
 
@@ -235,44 +278,87 @@ This is an example script that makes Nao speak and gaze at a group of people sim
  3
  4 from hri_api.entities import Person
  5 from nao_hri import Nao
- 6
- 7 robot = Nao()
- 8 person1 = Person(1)
- 9 people = [person1, Person(2), Person(3)]
-10 
-11 robot.say_to_and_wait('Hello who are you?', person1)
-12 robot.say_to_and_wait('We choose to go to the moon in this decade, ' 
-13                       'not because its easy, but because its hard, '
-14                       'because that goal will serve to organize and '
-15                       'measure the best of our energies and skills, '
-16                       'because that challenge is one that we are '
-17                       'willing to accept, one we are unwilling to '
-18                       'postpone, and one which we intend to win.', people)
+ 6 import time
+ 7
+ 8 robot = Nao()
+ 9 person1 = Person(1)
+10 people = [person1, Person(2), Person(3)]
+11 
+12 s1 = robot.say_to('Hello who are you?', person1)
+13 robot.wait(s1)
+14
+15 robot.say_to_and_wait('We choose to go to the moon in this decade, ' 
+16                       'not because its easy, but because its hard, '
+17                       'because that goal will serve to organize and '
+18                       'measure the best of our energies and skills, '
+19                      'because that challenge is one that we are '
+20                      'willing to accept, one we are unwilling to '
+21                       'postpone, and one which we intend to win.', people)
+22
+23 s2 = robot.say_to(‘hellooooooo, did you like my speech?’, person1)
+24 time.sleep(1)
+25 robot.cancel(s2)
+
 ```
 
 ### 1.5.2 The Code Explained
 Now, let's break the code down.
 
 ```python
- 7 robot = Nao()
- 8 person1 = Person(1)
- 9 people = [person1, Person(2), Person(3)]
+ 8 robot = Nao()
+ 9 person1 = Person(1)
+10 people = [person1, Person(2), Person(3)]
 ```
-As usual we create an instance of the Nao robot class. We then create a Person object and assign it to the variable person, as well as creating a list of people, assining it to the variable people.
+As usual we create an instance of the Nao robot class. We then create a Person and a list of people.
 
 ```python
-11 robot.say_to_and_wait('Hello who are you?', person1)
+12 s1 = robot.say_to('Hello who are you?', person1)
+13 robot.wait(s1)
 ```
-This line makes the robot say 'Hello who are you?' to person1. It does this via the function robot.say_to_and_wait(text, audience). In this case, the robot first gazes at person1 and then when its gaze action has succeeded, it says 'Hello who are you?' to that person.
+The say_to function is used to make the robot gaze and speak to a person or a group of people. When there is one person in the audience, the robot first gazes at that person (e.g. person1); when it has made eye contact it speaks (e.g. s’aying Hello who are you?' in this example). This particular example is done through a combination the asynchronous function robot.say_to(text, audience) and the blocking robot.wait(*action_handles) function.
 
 ```python
-12 robot.say_to_and_wait('We choose to go to the moon in this decade, ' 
-13                       'not because its easy, but because its hard, '
-14                       'because that goal will serve to organize and '
-15                       'measure the best of our energies and skills, '
-16                       'because that challenge is one that we are '
-17                       'willing to accept, one we are unwilling to '
-18                       'postpone, and one which we intend to win.', people)
+15 robot.say_to_and_wait('We choose to go to the moon in this decade, ' 
+16                       'not because its easy, but because its hard, '
+17                       'because that goal will serve to organize and '
+18                       'measure the best of our energies and skills, '
+19                      'because that challenge is one that we are '
+20                      'willing to accept, one we are unwilling to '
+21                       'postpone, and one which we intend to win.', people)
 ```
-Lines 12 - 18 illustrate a slightly more complex example, which makes the robot say a much longer sentence to a _group_ of people. The audience parameter of robot.say_to_and_wait(text, audience) can be a single Person object, a list of Person objects or a Query that contains Person objects (explained later on). In this case, Nao will initially make eye contact with the person in the _people_ list that is closest to Nao. Once Nao has made eye contact with the person, it will start speaking. Whenever Nao reaches a new sentence (denoted by punctuation: ,.?!), it chooses a random person from the list and changes its gaze to them.
+Lines 15 - 16 illustrate a slightly more complex example, which is where we want to make the robot speak to not just one person, but a _group_ of people. This is also accomplished with the robot.say_to(text, audience) or robot.say_to_and_wait(text, audience) functions. The key variable is the audience parameter of the say_to functions, which can be a single Person object, a list of Person objects or a Query that contains Person objects (explained later on). In this case, Nao will initially make eye contact with the person in the _people_ list that is closest to itself. Once Nao has made eye contact with that person, it will start speaking. Whenever Nao reaches a new sentence (denoted by punctuation: ,.?!), it chooses a random person from the list and gazes at them.
 
+## 1.6. Querying the World for objects Nao can sense (Python)
+In the previous examples we created the Person objects that Nao interacted with. This is perfect for testing human-robot interaction scripts, but when real people interact with Nao, the Person objects and their coordinates need to be created dynamically via the robots perception systems.
+
+
+This example assumes 
+
+```python
+ 1 #!/usr/bin/env python
+ 2 # license removed for brevity
+ 3
+ 4 from hri_api.entities import Person
+ 5 from nao_hri import Nao
+ 6 import time
+ 7
+ 8 robot = Nao()
+ 9 person1 = Person(1)
+10 people = [person1, Person(2), Person(3)]
+11 
+12 s1 = robot.say_to('Hello who are you?', person1)
+13 robot.wait(s1)
+14
+15 robot.say_to_and_wait('We choose to go to the moon in this decade, ' 
+16                       'not because its easy, but because its hard, '
+17                       'because that goal will serve to organize and '
+18                       'measure the best of our energies and skills, '
+19                      'because that challenge is one that we are '
+20                      'willing to accept, one we are unwilling to '
+21                       'postpone, and one which we intend to win.', people)
+22
+23 s2 = robot.say_to(‘hellooooooo, did you like my speech?’, person1)
+24 time.sleep(1)
+25 robot.cancel(s2)
+
+```
