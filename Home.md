@@ -19,7 +19,7 @@ This page describes how to get started programming your Nao robot with the Human
    
 [1.6. Querying the World for objects Nao can sense (Python)](https://github.com/uoa-robotics/nao_hri/wiki#16-querying-the-world-for-objects-nao-can-sense-python)
 
-1.7. Listening to what people say (Python)
+[1.7. Listening to what people say (Python)](https://github.com/uoa-robotics/nao_hri/wiki#17-listening-to-what-people-say-python)
 
 ***
 # 1. Tutorials
