@@ -329,36 +329,59 @@ The say_to function is used to make the robot gaze and speak to a person or a gr
 Lines 15 - 16 illustrate a slightly more complex example, which is where we want to make the robot speak to not just one person, but a _group_ of people. This is also accomplished with the robot.say_to(text, audience) or robot.say_to_and_wait(text, audience) functions. The key variable is the audience parameter of the say_to functions, which can be a single Person object, a list of Person objects or a Query that contains Person objects (explained later on). In this case, Nao will initially make eye contact with the person in the _people_ list that is closest to itself. Once Nao has made eye contact with that person, it will start speaking. Whenever Nao reaches a new sentence (denoted by punctuation: ,.?!), it chooses a random person from the list and gazes at them.
 
 ## 1.6. Querying the World for objects Nao can sense (Python)
-In the previous examples we created the Person objects that Nao interacted with. This is perfect for testing human-robot interaction scripts, but when real people interact with Nao, the Person objects and their coordinates need to be created dynamically via the robots perception systems.
+In the previous examples, we created the Person objects that Nao interacted with. This is perfect for testing human-robot interaction scripts, but when real people interact with Nao, the Person objects and their coordinates need to be created dynamically via the robots perception systems. The following examples assume that you run two launch files, which are different to what we used in the previous examples: 
 
+```bash
+user@pc:~$ roslaunch nao_hri nao_interaction.launch
+... logging to /home/user/.ros/log/d29dcda4-42ae-11e4-b129-b8ca3a81
+Checking log directory for disk usage. This may take awhile.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
 
-This example assumes 
+SUMMARY
+========
+
+PARAMETERS
+ * /armature_name: Armature
+ * /blender_target_controllers: /home/user/catki...
+ * /launch_blender/blend_file: /home/user/catki...
+ * /launch_blender/python_script: /home/user/catki...
+ * /launch_blender/use_game_engine: False
+ * /nao_gaze_action_server/action_server_name: gaze
+ * /nao_gaze_action_server/axes: yz
+...
+```
+
+```bash
+user@pc:~$ roslaunch nao_hri nao_sensors.launch
+```
+
+### 1.6.1 The Code
 
 ```python
  1 #!/usr/bin/env python
  2 # license removed for brevity
  3
- 4 from hri_api.entities import Person
- 5 from nao_hri import Nao
- 6 import time
- 7
- 8 robot = Nao()
- 9 person1 = Person(1)
-10 people = [person1, Person(2), Person(3)]
-11 
-12 s1 = robot.say_to('Hello who are you?', person1)
-13 robot.wait(s1)
-14
-15 robot.say_to_and_wait('We choose to go to the moon in this decade, ' 
-16                       'not because its easy, but because its hard, '
-17                       'because that goal will serve to organize and '
-18                       'measure the best of our energies and skills, '
-19                      'because that challenge is one that we are '
-20                      'willing to accept, one we are unwilling to '
-21                       'postpone, and one which we intend to win.', people)
+ 4 import rospy
+ 5 from hri_api.entities import Person, World
+ 6 from hri_api.query import Query
+ 7 from nao_hri import Nao, Gesture
+ 8
+ 9
+10 world = World()
+11 robot = Nao()
+12 people = Query(world).select_type(Person)
+13 closest_person = people.sort_decreasing(lambda p: p.distance_to(robot)).take(1)
+14 
+15 rate = rospy.Rate(2)
+16 while not rospy.is_shutdown():
+17     result = closest_person.execute()
+18
+19     if len(result) > 0:
+20         break
+21     rate.sleep()
 22
-23 s2 = robot.say_to(‘hellooooooo, did you like my speech?’, person1)
-24 time.sleep(1)
-25 robot.cancel(s2)
-
+23 ah1 = robot.say_to('Hello I can see you!', closest_person)
+24 ah2 = robot.gesture(Gesture.WaveLarm)
+25 robot.wait(ah1, ah2)
 ```
