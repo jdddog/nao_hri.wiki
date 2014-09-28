@@ -17,7 +17,7 @@ This page describes how to get started programming your Nao robot with the Human
 
 [1.5. Making Nao speak and gaze at a group of people simultaneously (Python)](https://github.com/uoa-robotics/nao_hri/wiki#15-making-nao-speak-and-gaze-at-a-group-of-people-simultaneously-python)
    
-1.6. Querying the World for objects Nao can sense (Python)
+[1.6. Querying the World for objects Nao can sense (Python)](https://github.com/uoa-robotics/nao_hri/wiki#16-querying-the-world-for-objects-nao-can-sense-python)
 
 1.7. Listening to what people say (Python)
 
