@@ -395,4 +395,20 @@ Now, let's break the code down.
  6 from nao_hri import Nao, Gesture
 ```
 
-In this example we import several modules and classes we haven't seen yet, including: rospy, which contains useful ROS classes and functions; the World class, which contains a list of objects that have been detected in the robots environment and the Query class, which is used to filter objects found in the world.
+In this example we import several modules and classes we haven't seen yet, including: rospy, which contains Python helper classes and functions for ROS; the World class, which contains the objects detected in the robots environment and the Query class, which is used to filter objects in the world.
+
+```python
+ 8 world = World()
+```
+This line creates a World object.
+
+```python
+10 people = Query(world).select_type(Person)
+```
+This line is the first example of how to write a Query. Queries are similar in concept to Microsoft's [LINQ](http://en.wikipedia.org/wiki/Language_Integrated_Query) and are a fork of the library [Python ASQ](https://code.google.com/p/asq/). Queries are created by chaining methods together to create complex yet readable queries.
+
+This particular Query selects all of the Person objects from the world. Queries are initialised with the Query(iterable) constructor, which takes an [iterable](https://docs.python.org/2/glossary.html#term-iterable) as input(e.g. a list). We then call the method .select_type(cls) which selects objects that are instances of a particular class, in our case, Person objects. Queries use deferred execution, i.e., they are only executed when the ```.execute()``` method is called.
+
+```python
+11 closest_person = people.sort_decreasing(lambda p: p.distance_to(robot)).take(1)
+```
