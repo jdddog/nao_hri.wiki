@@ -412,3 +412,4 @@ This particular Query selects all of the Person objects from the world. Queries 
 ```python
 11 closest_person = people.sort_decreasing(lambda p: p.distance_to(robot)).take(1)
 ```
+The next Query builds on the Query from the previous line by sorting all of the people objects by the distance of each person to the robot. This is accomplished with the ```.sort_decreasing(key)``` function, which sorts the objects in decreasing order. The order of the items is determined by the key parameter, an anonymous inline function ([lambda](https://docs.python.org/2/glossary.html#term-lambda)). lambda p: p.distance_to(robot)
