@@ -490,7 +490,7 @@ This function makes Nao respond to speech. It takes a string as input (speech) a
 ```
 This line is very important, it registers the function we just created (```i_heard_that```) with the robot class as a listen callback. This means that whenever Nao hears speech, the function ```i_heard_that``` is called - the parameter ```speech``` contains the text representation of what Nao heard.
 
-```
+```python
 18 rospy.spin()
 ```
 This last line stops our program from exiting, until ctrl-c is pressed.
