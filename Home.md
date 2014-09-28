@@ -126,7 +126,7 @@ This section of code makes Nao say "Hello” and then wait until it has finished
 This line makes Nao say “I’m a crazy robot”. The difference between the previous method of making Nao speak is that it blocks until the sentence has finished.
 
 ```python
-12 ah2 = robot.say(“A really annoying robot”)
+12 ah2 = robot.say('A really annoying robot')
 13 time.sleep(1)
 14 robot.cancel(ah2)
 ```
