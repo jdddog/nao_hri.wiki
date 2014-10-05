@@ -38,7 +38,7 @@ sudo apt-get install blender
 
 Git, nao_robot ros library and yaml for Python 3
 ```
-sudo apt-get install git python3-yaml  sudo apt-get install sox libsox2 libsox-fmt-base libsox-fmt-alsa python-simplejson python-pip
+sudo apt-get install git python3-yaml sox libsox2 libsox-fmt-base libsox-fmt-alsa python-simplejson python-pip
 ```
 
 ```
