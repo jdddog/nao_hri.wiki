@@ -6,19 +6,19 @@ it is assumed that you are using [Ubuntu 14.04](http://releases.ubuntu.com/14.04
 ***
 
 # Contents
-1. Installation of ROS Indigo
+1. [Installation of ROS Indigo](https://github.com/uoa-robotics/nao_hri/wiki/installtion#1-installation-of-ros-indigo)
 
-2. Setting up a catkin workspace
+2. [Setting up a catkin workspace](https://github.com/uoa-robotics/nao_hri/wiki/installtion#2-setting-up-a-catkin-workspace)
 
-3. Installation of required open source libraries
+3. [Installation of required open source libraries](https://github.com/uoa-robotics/nao_hri/wiki/installtion#3-installation-of-required-open-source-libraries)
 
-4. Installation of open source git repositories
+4. [Installation of open source git repositories](https://github.com/uoa-robotics/nao_hri/wiki/installtion#4-installation-of-open-source-git-repositories)
 
-5. Installation of NAOqi
+5. [Installation of NAOqi](https://github.com/uoa-robotics/nao_hri/wiki/installtion#5-installation-of-naoqi)
 
-6. Configure ~/.bashrc
+6. [Configure ~/.bashrc](https://github.com/uoa-robotics/nao_hri/wiki/installtion#6-configure-bashrc)
 
-7. Build your workspace
+7. [Build your workspace])(https://github.com/uoa-robotics/nao_hri/wiki/installtion#7-build-your-workspace)
 
 ## 1. Installation of ROS Indigo
 Follow [these](http://wiki.ros.org/indigo/Installation/Ubuntu) instructions to install ROS Indigo on Ubuntu 14.04.
@@ -73,17 +73,35 @@ user@pc:~$  rosinstall ~/catkin_ws/src https://rawgit.com/uoa-robotics/rosinstal
 Extract the file ```pynaoqi-python-2.7-naoqi-1.14.5-linux64.tar.gz``` into your home directory and rename it naoqi_python
 
 ## 6. Configure ~/.bashrc
+Open the file ~/.bashrc with the following command:
 
 ```bash
-echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
-echo "export PYTHONPATH=$PYTHONPATH:~/naoqi_python/" >> ~/.bashrc
-source ~/.bashrc
+gedit ~/.bashrc
+```
+
+Delete the line (if it exists)
+
+```bash
+source /opt/ros/indigo/setup.bash
+```
+
+Add the following lines:
+
+```bash
+source ~/catkin_ws/devel/setup.bash
+export PYTHONPATH=$PYTHONPATH:~/naoqi_python/
+```
+
+Make sure you open a new terminal instance, or run the following command in an existing terminal before you continue:
+
+```bash
+user@pc:~$ source ~/.bashrc
 ```
 
 ## 7. Build your workspace
 Use the following commands to build the projects in your workspace:
 
 ```bash
-cd ~/catkin_ws
-catkin_make
+user@pc:~$ cd ~/catkin_ws
+user@pc:~$ catkin_make
 ```
