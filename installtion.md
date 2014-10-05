@@ -18,7 +18,7 @@ it is assumed that you are using [Ubuntu 14.04](http://releases.ubuntu.com/14.04
 
 6. [Configure ~/.bashrc](https://github.com/uoa-robotics/nao_hri/wiki/installtion#6-configure-bashrc)
 
-7. [Build your workspace])(https://github.com/uoa-robotics/nao_hri/wiki/installtion#7-build-your-workspace)
+7. [Build your workspace](https://github.com/uoa-robotics/nao_hri/wiki/installtion#7-build-your-workspace)
 
 ## 1. Installation of ROS Indigo
 Follow [these](http://wiki.ros.org/indigo/Installation/Ubuntu) instructions to install ROS Indigo on Ubuntu 14.04.
