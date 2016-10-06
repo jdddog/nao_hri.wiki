@@ -47,8 +47,7 @@ pip install enum34
 
 Python3 rospkg
 ```
-wget http://python-distribute.org/distribute_setup.py
-sudo python3 distribute_setup.py
+sudo apt-get install python3-setuptools
 
 git clone git://github.com/ros/rospkg.git
 cd rospkg
