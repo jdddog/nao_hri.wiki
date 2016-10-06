@@ -49,8 +49,12 @@ PARAMETERS
 ...
 ```
 
-Then, in a new terminal tab, start the hri_api background services:
+Set the Nao ip address.
+```bash
+user@pc:~$ export NAO_IP=127.0.0.1
+```
 
+Then, in a new terminal tab, start the hri_api background services:
 ```bash
 user@pc:~$ roslaunch nao_hri nao_interaction_sim.launch
 ... logging to /home/user/.ros/log/d29dcda4-42ae-11e4-b129-b8ca3a81
