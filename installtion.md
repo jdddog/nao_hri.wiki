@@ -41,6 +41,11 @@ Git, nao_robot ros library and yaml for Python 3
 sudo apt-get install git ros-indigo-nao-robot python3-yaml sox libsox2 libsox-fmt-base libsox-fmt-alsa python-simplejson python-pip
 ```
 
+Install nao robot meshes
+```
+sudo apt-get install ros-indigo-nao-meshes
+```
+
 ```
 pip install enum34
 ```
