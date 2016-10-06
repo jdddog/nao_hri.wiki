@@ -65,7 +65,7 @@ sudo python3 setup.py install
 Navigate to the src folder in your catkin workspace with the following command:
 ```
 user@pc:~$ cd ~/catkin_ws/
-user@pc:~$  rosinstall ~/catkin_ws/src https://rawgit.com/uoa-robotics/rosinstall_files/master/nao_catkin_ws.rosinstall
+user@pc:~$  rosinstall ~/catkin_ws/src http://rawgit.com/uoa-robotics/rosinstall_files/master/nao_catkin_ws.rosinstall
 
 ```
 ## 5. Installation of NAOqi
